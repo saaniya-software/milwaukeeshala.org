@@ -32,7 +32,8 @@ export function LegalPageView({ page }: LegalPageProps) {
       <div className="content-panel prose-legal">
         <p>
           <strong>{t("legal.effective")}</strong> {t("legal.date")} ·{" "}
-          <strong>{t("legal.updated")}</strong> {t("legal.date")}
+          <strong>{t("legal.updated")}</strong>{" "}
+          {page === "disclaimer" ? t("legal.date") : t("legal.dateDec3")}
         </p>
         {blocks.map((block, index) => {
           if (block.type === "h2") {
@@ -45,6 +46,22 @@ export function LegalPageView({ page }: LegalPageProps) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+            );
+          }
+          if (block.type === "linkList") {
+            return (
+              <div key={index}>
+                <p>{block.intro}</p>
+                <ul>
+                  {block.items.map((item) => (
+                    <li key={item.href}>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             );
           }
           if (block.type === "links") {
