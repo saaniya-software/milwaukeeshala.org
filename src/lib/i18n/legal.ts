@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
  * Source posture (agrawal-llc-docs):
  * - milwaukeeshala.org is a community/school site, SEPARATE from Saaniya Software LLC SaaS.
  * - Do NOT fork master LLC ToS/Privacy product pack into this repo.
- * - GuruVidyaZen / SISLMS product policies are separate (counsel-approved HTTPS URLs when live).
+ * - GuruVidyaZen / SISLMS product policies are separate (live HTTPS URLs linked from Privacy and Terms (Dec 3, 2026)).
  *
  * Informational only — not legal advice.
  */
@@ -16,7 +16,22 @@ export type LegalBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "links"; text: string };
+  | { type: "links"; text: string }
+  | { type: "linkList"; intro: string; items: { label: string; href: string }[] };
+
+/** Live GuruVidyaZen / SISLMS product policies (Saaniya Software LLC; last updated December 3, 2026). */
+const SISLMS_POLICY_LINKS = {
+  en: [
+    { label: "GuruVidyaZen / SISLMS Terms of Use", href: "https://sislms.guruvidyazen.nasneeraj.com/gurukul/terms" },
+    { label: "GuruVidyaZen / SISLMS Privacy Policy", href: "https://sislms.guruvidyazen.nasneeraj.com/gurukul/privacy" },
+    { label: "Education Privacy Addendum (GuruVidyaZen / SISLMS)", href: "https://saaniya-software.com/privacy/guruvidyazen.html" },
+  ],
+  mr: [
+    { label: "GuruVidyaZen / SISLMS वापराच्या अटी", href: "https://sislms.guruvidyazen.nasneeraj.com/gurukul/terms" },
+    { label: "GuruVidyaZen / SISLMS गोपनीयता धोरण", href: "https://sislms.guruvidyazen.nasneeraj.com/gurukul/privacy" },
+    { label: "शैक्षणिक गोपनीयता पूरक (GuruVidyaZen / SISLMS)", href: "https://saaniya-software.com/privacy/guruvidyazen.html" },
+  ],
+};
 
 function privacy(lang: Lang): LegalBlock[] {
   if (lang === "mr") {
@@ -109,6 +124,11 @@ function privacy(lang: Lang): LegalBlock[] {
         type: "p",
         text: `शाळा / संकेतस्थळ सामग्री आणि गोपनीयता प्रश्न: ${site.email}. GuruVidyaZen / SISLMS उत्पादनाच्या गोपनीयतेसाठी त्या उत्पादनाच्या प्रकाशित धोरणांकडे पहा.`,
       },
+      {
+        type: "linkList",
+        intro: "GuruVidyaZen / SISLMS हे वेगळे उत्पादन आहे आणि त्याची स्वतःची प्रकाशित धोरणे आहेत:",
+        items: SISLMS_POLICY_LINKS.mr,
+      },
       { type: "links", text: "तसेच वापराच्या अटी आणि अस्वीकरण पहा." },
     ];
   }
@@ -200,7 +220,12 @@ function privacy(lang: Lang): LegalBlock[] {
     { type: "h2", text: "Contact" },
     {
       type: "p",
-      text: `School / website content and privacy questions: ${site.email}. For GuruVidyaZen / SISLMS product privacy, refer to that product’s published policies when available.`,
+      text: `School / website content and privacy questions: ${site.email}. For GuruVidyaZen / SISLMS product privacy, see the published policies below.`,
+    },
+    {
+      type: "linkList",
+      intro: "GuruVidyaZen / SISLMS is a separate product with its own published policies:",
+      items: SISLMS_POLICY_LINKS.en,
     },
     { type: "links", text: "See also Terms of Use and Disclaimer." },
   ];
@@ -233,6 +258,11 @@ function terms(lang: Lang): LegalBlock[] {
       {
         type: "p",
         text: "SISLMS दुवा वेगळे अनुप्रयोग उघडतो. पोर्टल खाती, गुण आणि विद्यार्थी डेटा त्या प्रणालीच्या अटी आणि गोपनीयता धोरणानुसार चालतात — केवळ या विपणन-संकेतस्थळ अटींनुसार नाही.",
+      },
+      {
+        type: "linkList",
+        intro: "प्रकाशित GuruVidyaZen / SISLMS धोरणे:",
+        items: SISLMS_POLICY_LINKS.mr,
       },
       { type: "h2", text: "फॉर्म आणि वापरकर्त्याची सामग्री" },
       {
@@ -300,6 +330,11 @@ function terms(lang: Lang): LegalBlock[] {
     {
       type: "p",
       text: "The SISLMS link opens a separate application. Portal accounts, grades, and student data are governed by that system’s terms and privacy policy—not solely by these marketing-site Terms.",
+    },
+    {
+      type: "linkList",
+      intro: "Published GuruVidyaZen / SISLMS policies:",
+      items: SISLMS_POLICY_LINKS.en,
     },
     { type: "h2", text: "Forms and user content" },
     {
